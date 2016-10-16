@@ -70,3 +70,60 @@ Here is the format for a recipe object:
         ]
       };
 ```
+
+Here is an object modified to have every field name from a Recipe object, but instead of a value it just has a string explaining validation rules for that field.
+```
+      {
+        name: "string",
+        style: "string",
+        boilSize: "int, default: 5, range: >=0",
+        boilSizeUnits: "Gal|L",
+        boilTime: "int, default: 60, range: >=0",
+        estFermentationDays: "int, default: 7, range: >=0",
+        secondaryTimeDays: "int, default: 0, range: >=0",
+        mashEfficiency: "int, default: 68, range: [100,0]",
+        fermentables: [
+          {
+            name: "string",
+            method: "Mash|Partial Mash|Extract",
+            weight: "float, range: >= 0",
+            weightUnits: "Lbs|Kg",
+            addTime: "int, default: 0, range: [boilTime,0]",
+            ppg: "float, default: 0, range: >= 0",
+            srm: "float, default: 0, range: >= 0"
+          }
+        ],
+        hops: [
+          {
+            name: "string",
+            type: "Leaf|Pellet|Plug",
+            weight: "float, default: 0, range: >=0",
+            weightUnits: "oz|G",
+            aa: "float, default: 0, range: >=0",
+            stage: "Boil|Secondary",
+            addTime: "int, default: 0, range: [boilTime,0]"
+          }
+        ],
+        yeasts: [
+          {
+            name: "string",
+            attenuation: "float: default: 0, range: [1,0]",
+            flocculation: "Low to Medium|Medium|Medium-Low|Medium to High|High|Very High",
+            amount: "float: default: 0, range: >= 0",
+            amountUnits: "G|mL|fl oz|oz"
+          }
+        ],
+        others: [
+          {
+            name: "string",
+            amount: "int: default: 0, range: >=0,
+            amountUnits: "oz|fl oz|G|mL",
+            stage: "Boil|Secondary",
+            addTime: "int, default: 0, range: >= 0"
+          }
+        ],
+        notes: [
+          "string"
+        ]
+      };
+```
